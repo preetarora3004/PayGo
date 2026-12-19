@@ -1,28 +1,29 @@
 {
-   "name": "@workspace/api",
-   "module": "index.ts",
-   "type": "module",
-   "private": true,
-   "scripts": {
-      "dev": "bun run ./src/server.ts"
-   },
-   "devDependencies": {
-      "@types/bun": "latest",
-      "@types/cors": "^2.8.19",
-      "@types/express": "^5.0.6",
-      "@types/jsonwebtoken": "^9.0.10",
-      "prisma": "^7.7.0"
-   },
-   "peerDependencies": {
-      "typescript": "^5"
-   },
-   "dependencies": {
-      "@types/bcrypt": "^6.0.0",
-      "bcrypt": "^6.0.0",
-      "cors": "^2.8.6",
-      "express": "^5.2.1",
-      "jsonwebtoken": "^9.0.3",
-      "zod": "^4.3.6",
-      "@prisma/client": "^7.7.0"
-   }
+    "name": "@workspace/api",
+    "module": "index.ts",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "dev": "bun run ./src/server.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "prisma": "^7.7.0"
+    },
+    "peerDependencies": {
+        "typescript": "^5"
+    },
+    "dependencies": {
+        "@types/bcrypt": "^6.0.0",
+        "@workspace/db": "workspace:*",
+        "bcrypt": "^6.0.0",
+        "cors": "^2.8.6",
+        "express": "^5.2.1",
+        "jsonwebtoken": "^9.0.3",
+        "zod": "^4.3.6",
+        "@prisma/client": "^7.7.0"
+    }
 }

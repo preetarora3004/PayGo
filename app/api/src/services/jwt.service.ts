@@ -6,7 +6,6 @@ export class JWT_Service {
    create(payload: {
       id: string;
       email: string;
-      role: "Admin" | "Customer" | "Analyst";
    }) {
       try {
          return jwt.sign(payload, JWT_SECRET);

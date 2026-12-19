@@ -1,19 +1,29 @@
 {
-  "name": "@workspace/db",
-  "module": "index.ts",
-  "type": "module",
-  "devDependencies": {
-    "@types/bun": "latest",
-    "@types/pg": "^8.20.0",
-    "dotenv": "^17.4.2",
-    "prisma": "^7.7.0"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "@prisma/adapter-pg": "^7.7.0",
-    "@prisma/client": "^7.7.0",
-    "pg": "^8.20.0"
-  }
+    "name": "@workspace/db",
+    "module": "./client/client.ts",
+    "type": "module",
+    "exports": {
+        ".": {
+            "default": "./client/client.ts",
+            "types": "./generated/prisma/client.ts"
+        },
+        "./client": {
+            "default": "./generated/prisma/client.ts",
+            "types": "./generated/prisma/client.ts"
+        }
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "@types/pg": "^8.20.0",
+        "dotenv": "^17.4.2",
+        "prisma": "^7.7.0"
+    },
+    "peerDependencies": {
+        "typescript": "^5"
+    },
+    "dependencies": {
+        "@prisma/adapter-pg": "^7.7.0",
+        "@prisma/client": "7.7.0",
+        "pg": "^8.20.0"
+    }
 }

@@ -7,7 +7,6 @@
     "moduleDetection": "force",
     "allowJs": true,
     "paths": {
-      "@workspace/db/*": ["../../packages/db/client/*"],
       "@workspace/api/*" : ["./src/*"]
     },
     "moduleResolution": "ESNext",

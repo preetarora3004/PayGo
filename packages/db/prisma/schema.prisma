@@ -1,114 +1,70 @@
 generator client {
-   provider = "prisma-client-js"
+    provider = "prisma-client"
+    output   = "../generated/prisma"
 }
 
 datasource db {
-   provider = "postgresql"
+    provider = "postgresql"
 }
 
 enum Status {
-   DEBIT
-   FAILED
-   CREDIT
-   PENDING
-}
-
-enum Role {
-   Customer
-   Admin
-   Analyst
+    DEBIT
+    FAILED
+    CREDIT
+    PENDING
 }
 
 enum Approval {
-   APPROVED
-   REJECT
-   PENDING
+    APPROVED
+    REJECT
+    PENDING
 }
 
 model User {
-   id       String @id @default(cuid())
-   email    String @unique
-   name     String
-   password String
+    id       String @id @default(cuid())
+    email    String @unique
+    name     String
+    password String
 
-   role      Role
-   admin     Admin?
-   customer  Customer?
-   analyst   Analyst?
-   ticket    Ticket?
-   isDeleted Boolean   @default(false)
+    isDeleted Boolean @default(false)
 
-   updatedAt DateTime @updatedAt()
-   createdAt DateTime @default(now())
+    wallet Wallet?
+
+    updatedAt DateTime @updatedAt() @db.Timestamptz(3)
+    createdAt DateTime @default(now()) @db.Timestamptz(3)
 }
 
-model Ticket {
-   id   String @id @default(cuid())
-   role Role   @default(Customer)
+model Wallet {
+    id                String @id @default(cuid())
+    bankAccountNumber BigInt @unique
+    funds             Int    @default(5000)
 
-   userId String @unique
-   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String @unique
+    user   User   @relation(fields: [userId], references: [id])
 
-   isApproved Approval @default(PENDING)
-   isStaff    Boolean  @default(false)
-   createdAt  DateTime @default(now())
-   updatedAt  DateTime @updatedAt()
-}
+    senderTransactions   Transaction[] @relation(name: "receiver")
+    receiverTransactions Transaction[] @relation(name: "sender")
 
-model Admin {
-   id String @id @default(cuid())
-
-   userId String @unique
-   user   User   @relation(fields: [userId], references: [id])
-
-   createdAt DateTime @default(now())
-}
-
-model Analyst {
-   id String @id @default(cuid())
-
-   userId String @unique
-   user   User   @relation(fields: [userId], references: [id])
-
-   createdAt  DateTime @default(now())
-   isCustomer Boolean  @default(false)
-}
-
-model Customer {
-   id String @id @default(cuid())
-
-   userId String @unique
-   user   User   @relation(fields: [userId], references: [id])
-
-   bankAccount BankAccount?
-   flag        Boolean      @default(false)
-}
-
-model BankAccount {
-   id                String @id @default(cuid())
-   bankAccountNumber BigInt @unique
-   funds             Int    @default(5000)
-
-   customerId String   @unique
-   customer   Customer @relation(fields: [customerId], references: [id])
-
-   transactions Transaction[]
+    createdAt DateTime @default(now()) @db.Timestamptz(3)
 }
 
 model Transaction {
-   id           String  @id @default(cuid())
-   funds        Int
-   recieverName String?
-   senderName   String?
-   senderId     String
-   receiverId   String
-   description  String?
-   status       Status  @default(PENDING)
+    id            String  @id @default(cuid())
+    amount        Int
+    idempotentKey String  @unique
+    receiverName  String?
+    senderName    String?
+    description   String?
+    status        Approval  @default(PENDING)
 
-   bankAccountNumber BigInt
-   bankAccount       BankAccount @relation(fields: [bankAccountNumber], references: [bankAccountNumber])
+    senderWalletId String
+    senderWallet   Wallet @relation(name: "sender", fields: [senderWalletId], references: [id])
 
-   date DateTime @default(now())
+    receiverWalletId String
+    receiverWallet   Wallet @relation(name: "receiver", fields: [receiverWalletId], references: [id])
 
-   @@index([senderId])
+    createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+    @@index([senderWalletId])
+    @@index([receiverWalletId])
 }
